@@ -1,0 +1,25 @@
+<?php
+/** @var \ResoBit\LayeredNavigation\Block\Navigation $block */
+?>
+<div id="layered-navigation-container">
+    <form id="layered-nav-form" action="<?php echo $block->getClearUrl(); ?>" method="get">
+        <?php echo $block->getLayeredHtml(); ?>
+    </form>
+</div>
+
+<script type="text/javascript">
+require(['jquery'], function($){
+    $('#layered-nav-form input[type=checkbox]').on('change', function(){
+        var $form = $('#layered-nav-form');
+        $.ajax({
+            url: '<?php echo $block->getAjaxUrl(); ?>',
+            data: $form.serialize(),
+            type: 'GET',
+            showLoader: true,
+            success: function(response){
+                $('#layered-navigation-container').html($(response).find('#layered-navigation-container').html());
+            }
+        });
+    });
+});
+</script>
